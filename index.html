@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Orders | Powered by Optimizers</title>
+    <meta name="description" content="Automated competitor analysis and testing platform. Order your deep-dive reports today.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blur"></div>
+    
+    <nav class="navbar">
+        <div class="logo-container">
+            <svg class="logo" viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 20 L60 20 L60 60 L40 60 Z" fill="#6ae499" />
+                <circle cx="50" cy="40" r="10" fill="#0e1c26" />
+                <path d="M45 40 L55 40 M50 35 L50 45" stroke="#6ae499" stroke-width="2" />
+                <text x="80" y="55" font-family="'Sora', sans-serif" font-weight="700" font-size="32" fill="white">OPTIMIZERS</text>
+                <text x="80" y="72" font-family="'Inter', sans-serif" font-weight="400" font-size="12" fill="#6ae499" letter-spacing="2">TEST ORDERS</text>
+            </svg>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link">Dashboard</a>
+            <a href="#" class="nav-link">History</a>
+            <a href="#" class="nav-link active">New Order</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <span class="badge">Competitor Intelligence</span>
+            <h1>Launch New <span class="accent">Test Order</span></h1>
+            <p>Paste your competitor URLs below to begin the deep-scan optimization process.</p>
+        </header>
+
+        <section class="order-card">
+            <div class="input-group">
+                <label for="urls">Competitor URLs</label>
+                <div class="textarea-wrapper">
+                    <textarea id="urls" placeholder="https://competitor-one.com&#10;https://competitor-two.com&#10;https://competitor-three.com" spellcheck="false"></textarea>
+                    <div class="textarea-footer">
+                        <span id="url-count">0 URLs detected</span>
+                        <div class="upload-trigger">
+                            <input type="file" id="file-upload" accept=".csv, .txt, .xlsx" hidden>
+                            <label for="file-upload">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                                </svg>
+                                Upload CSV/XLSX
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" id="order-btn" class="btn-primary">
+                    <span class="btn-text">Place Order</span>
+                    <span class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </section>
+
+        <section class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🚀</div>
+                <h3>Fast Processing</h3>
+                <p>Results delivered within 24 hours.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <h3>Detailed Analytics</h3>
+                <p>Deep insights into stack and speed.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <h3>Safe & Secure</h3>
+                <p>Encrypted data scraping protocols.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Optimizers. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
