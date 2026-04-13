@@ -122,21 +122,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let currentIndex = 0;
         
-        // Open URLs one by one with a delay to prevent browser crash and allow processing
-        function openNextUrl() {
+        // Process URLs sequentially through the backend
+        function processNextUrl() {
             if (currentIndex < urls.length) {
                 orderBtn.innerHTML = `
-                    <span class="btn-text">Opening ${currentIndex + 1}/${urls.length}</span>
+                    <span class="btn-text">Automating ${currentIndex + 1}/${urls.length}</span>
                     <span class="spinner"></span>
                 `;
                 
-                window.open(urls[currentIndex], '_blank');
+                // Send to backend Playwright automation
+                fetch('http://localhost:3000/api/process-url', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: urls[currentIndex] })
+                })
+                .then(res => res.json())
+                .catch(err => console.error('Backend error:', err));
+                
                 currentIndex++;
                 
-                // 2-second delay between opening each URL
-                setTimeout(openNextUrl, 2000);
+                // 3-second delay between initializing each automation to avoid crushing the backend
+                setTimeout(processNextUrl, 3000);
             } else {
-                showToast('All URLs have been opened!', 'success');
+                showToast('All URLs are being processed automatically!', 'success');
                 orderBtn.innerHTML = originalContent;
                 orderBtn.disabled = false;
                 orderBtn.style.opacity = '1';
@@ -146,8 +154,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
         
-        // Start the opening process
-        openNextUrl();
+        // Start the process
+        processNextUrl();
     });
 });
 
