@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let currentIndex = 0;
         
         // Process URLs sequentially through the backend
-        function processNextUrl() {
+        async function processNextUrl() {
             if (currentIndex < urls.length) {
                 orderBtn.innerHTML = `
                     <span class="btn-text">Automating ${currentIndex + 1}/${urls.length}</span>
@@ -131,20 +131,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
                 
                 // Send to backend Playwright automation
-                fetch('http://localhost:3000/api/process-url', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ url: urls[currentIndex] })
-                })
-                .then(res => res.json())
-                .catch(err => console.error('Backend error:', err));
+                try {
+                    await fetch('http://localhost:3000/api/process-url', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ url: urls[currentIndex] })
+                    });
+                } catch (err) {
+                    console.error('Backend error:', err);
+                }
                 
                 currentIndex++;
-                
-                // 3-second delay between initializing each automation to avoid crushing the backend
-                setTimeout(processNextUrl, 3000);
+                processNextUrl();
             } else {
-                showToast('All URLs are being processed automatically!', 'success');
+                showToast('All URLs have been processed automatically!', 'success');
                 orderBtn.innerHTML = originalContent;
                 orderBtn.disabled = false;
                 orderBtn.style.opacity = '1';
